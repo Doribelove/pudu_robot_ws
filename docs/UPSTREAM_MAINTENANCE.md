@@ -1,10 +1,10 @@
 # 持续维护的三个上游项目
 
-最近核查于 2026-11-18。
+最近核查于 2026-11-30。
 
 | 项目 | 已合并基础 | 当前重点与下一步 |
 |---|---|---|
-| [pydata/sparse](https://github.com/pydata/sparse) | [GCXS 切片内存 #957](https://github.com/pydata/sparse/pull/957)、[COO 和 GCXS 稀疏布尔掩码 #962](https://github.com/pydata/sparse/pull/962)、[零维转换 #963](https://github.com/pydata/sparse/pull/963)、[Fortran flatten #964](https://github.com/pydata/sparse/pull/964) | [#1029](https://github.com/pydata/sparse/pull/1029) 修复大尺寸 COO 数组中有效的无符号坐标被误判为越界的问题。[#1034](https://github.com/pydata/sparse/pull/1034) 让 `broadcast_to` 在目标维数小于输入时抛出 `ValueError`。两项均待上游合并。 |
+| [pydata/sparse](https://github.com/pydata/sparse) | [GCXS 切片内存 #957](https://github.com/pydata/sparse/pull/957)、[COO 和 GCXS 稀疏布尔掩码 #962](https://github.com/pydata/sparse/pull/962)、[零维转换 #963](https://github.com/pydata/sparse/pull/963)、[Fortran flatten #964](https://github.com/pydata/sparse/pull/964)、[`broadcast_to` 目标维数检查 #1034](https://github.com/pydata/sparse/pull/1034) | 两项修复待审。[#1029](https://github.com/pydata/sparse/pull/1029) 修正大尺寸 COO 数组中无符号坐标的越界误判。[#1035](https://github.com/pydata/sparse/pull/1035) 避免在广播仅含填充值的 COO 数组时分配坐标网格。 |
 | [Robotics Toolbox](https://github.com/petercorke/robotics-toolbox-python) | [数值逆运动学的关节类型和限位 #669](https://github.com/petercorke/robotics-toolbox-python/pull/669)、[mstraj 速度和加速度 #706](https://github.com/petercorke/robotics-toolbox-python/pull/706) | 继续跟进逆运动学和轨迹接口的使用反馈。轨迹回归重点检查段间切换时的位置、速度和加速度。 |
 | [SpatialMath](https://github.com/rai-opensource/spatialmath-python) | [平行或非单位直线距离 #224](https://github.com/rai-opensource/spatialmath-python/pull/224)、[Plücker 直线缩放 #232](https://github.com/rai-opensource/spatialmath-python/pull/232)、[Python 3.10 Self 依赖 #233](https://github.com/rai-opensource/spatialmath-python/pull/233) | [线段求交 #282](https://github.com/rai-opensource/spatialmath-python/pull/282) 仍开放。跟进同一端点采用不同尺度的齐次坐标时，线段与直线求交结果是否一致。 |
 
