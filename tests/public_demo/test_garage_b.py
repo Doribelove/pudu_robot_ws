@@ -76,6 +76,19 @@ def test_valid_curve_output(tmp_path):
     assert validate_case(case, expected)['curve_output_bound'] is True
 
 
+@pytest.mark.parametrize('audit', ['independent_audit', 'traffic_audit'])
+@pytest.mark.parametrize('fields', [
+    {}, {'failures': None}, {'failures': False}, {'failures': {}},
+    {'failures': ['blocked segment']},
+])
+def test_audit_requires_an_explicit_empty_failures_list(tmp_path, audit, fields):
+    case, outcome, expected = fixture_case(tmp_path)
+    outcome[audit] = {'valid': True, **fields}
+    (case / 'outcome.json').write_text(json.dumps(outcome))
+    with pytest.raises(ValueError, match=audit):
+        validate_case(case, expected)
+
+
 def sampled_straight_case(tmp_path, parameters, domain=(0., 1.)):
     case, result, expected = fixture_case(tmp_path)
     low, high = domain
