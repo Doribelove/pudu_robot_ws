@@ -46,7 +46,7 @@ def validate_case(case, expected):
     require(outcome['endpoint_tolerance']['used'] is False, 'Unexpected pose relaxation')
     for key in ['independent_audit', 'traffic_audit']:
         require(outcome[key].get('valid') is True, f'{key} failed')
-        require(not outcome[key].get('failures'), f'{key} reports failures')
+        require(outcome[key].get('failures') == [], f'{key}: expected an empty failures list')
     require(outcome['constraint_audit']['steering_jump_valid'] is True, 'Steering audit failed')
     diagnostics = outcome['diagnostics']
     require(diagnostics['costmap_update_acknowledged'] is True, 'Actual costmap ACK missing')
