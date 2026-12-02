@@ -135,11 +135,13 @@ def run(output, queries, venv, cpu, probe=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--verify-only', action='store_true', help='Check shipped bytes; requires only Python standard library.')
-    parser.add_argument('--probe', action='store_true', help='Check isolated imports and map/query binding, without planning.')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--verify-only', action='store_true', help='Check shipped bytes; requires only Python standard library.')
+    mode.add_argument('--probe', action='store_true', help='Check isolated imports and map/query binding, without planning.')
     parser.add_argument('--output', type=Path)
-    parser.add_argument('--queries', nargs='+', default=['Q01'])
-    parser.add_argument('--all-queries', action='store_true')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--queries', nargs='+', default=['Q01'])
+    selection.add_argument('--all-queries', action='store_true')
     parser.add_argument('--venv', type=Path, default=ROOT / '.venv')
     parser.add_argument('--cpu', type=int, default=min(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else 0)
     a = parser.parse_args()
