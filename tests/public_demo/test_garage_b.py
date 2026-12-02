@@ -19,6 +19,35 @@ def test_shipped_manifest():
     demo.verify_files()
 
 
+@pytest.mark.parametrize('options, conflict', [
+    (['--verify-only', '--probe'], ('--verify-only', '--probe')),
+    (['--queries', 'Q02', '--all-queries'], ('--queries', '--all-queries')),
+])
+def test_cli_reports_conflicting_options(monkeypatch, capsys, options, conflict):
+    monkeypatch.setattr(sys, 'argv', ['demo.py', *options])
+    with pytest.raises(SystemExit) as error:
+        demo.main()
+    assert error.value.code == 2
+    message = capsys.readouterr().err.splitlines()[-1]
+    assert all(option in message for option in conflict)
+
+
+@pytest.mark.parametrize('options, expected, probe', [
+    ([], ['Q01'], False),
+    (['--queries', 'Q02', 'Q04'], ['Q02', 'Q04'], False),
+    (['--all-queries'], demo.QUERY_IDS, False),
+    (['--probe'], ['Q01'], True),
+])
+def test_cli_dispatches_selected_run(monkeypatch, tmp_path, options, expected, probe):
+    calls = []
+    monkeypatch.setattr(demo, 'run', lambda *args: calls.append(args))
+    monkeypatch.setattr(sys, 'argv', ['demo.py', '--output', str(tmp_path / 'output'), *options])
+    demo.main()
+    assert len(calls) == 1
+    assert calls[0][1] == expected
+    assert calls[0][-1] is probe
+
+
 def test_frozen_map_query_binding(tmp_path):
     fixed = demo.prepare_map(tmp_path / 'fixed')
     spec = importlib.util.spec_from_file_location('public_fixed10_binding', fixed / 'fixed10_binding.py')
