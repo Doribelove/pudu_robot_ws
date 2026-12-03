@@ -8,6 +8,8 @@ from pathlib import Path
 import numpy as np
 from scipy.interpolate import BSpline
 
+from result_limits import CURVATURE_ATOL_1PM, MAX_CURVATURE_1PM, PATH_LENGTH_RTOL
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -56,7 +58,8 @@ def validate_case(case, expected):
     curve = outcome['curve_l3']
     require(curve['success'] is True and curve['mode'] == 'independent', 'Independent L3 result missing')
     bound = curve['certificate']['max_curvature_bound_1pm']
-    require(np.isfinite(bound) and 0 <= bound <= 2.5 + 1e-6, 'Continuous curvature certificate failed')
+    require(np.isfinite(bound) and 0 <= bound <= MAX_CURVATURE_1PM + CURVATURE_ATOL_1PM,
+            'Continuous curvature certificate failed')
     metrics = outcome['metrics']
     for key in ['static_footprint_valid', 'kinematic_valid', 'final_valid_success']:
         require(metrics[key] is True, f'{key} failed')
@@ -95,7 +98,7 @@ def validate_case(case, expected):
     require(np.max(abs(delta)) <= 1e-6, 'Path yaw detached from curve tangent')
     length = float(np.linalg.norm(np.diff(path[:, :2], axis=0), axis=1).sum())
     require(abs(length - metrics['path_length_m']) <= 1e-6, 'Path/metric mismatch')
-    require(abs(length / expected['path_length_m'] - 1) <= .01, 'Path length differs over 1% from accepted example')
+    require(abs(length / expected['path_length_m'] - 1) <= PATH_LENGTH_RTOL, 'Path length differs over 1% from accepted example')
     for name in ['l1_output.json', 'l2_reference_xy.npy', 'l2_soft_target.json', 'l3_scope.npz']:
         require((case / name).is_file(), f'Missing layer output: {name}')
     return {'query': case.name.removesuffix('_1'), 'exact': True,
