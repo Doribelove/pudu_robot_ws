@@ -56,4 +56,5 @@ jobs:
             /tmp/demo-results/console.log
             /tmp/demo-results/run/summary.json
             /tmp/demo-results/run/protocol.json
+            /tmp/demo-results/run/cases/Q*_1/path.npy
             /tmp/demo-system-packages.txt

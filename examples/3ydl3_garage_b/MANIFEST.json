@@ -5,9 +5,10 @@
     ".gitignore": "f4db510be1228060b290449b3556ce3feab3ef1fa9c6cf627cffefa29669473b",
     "COLCON_IGNORE": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "LICENSING.md": "511a90a999661405fff2f95118e921fc45caf6ee5fafbc9d01bf24fc7a0f7f01",
-    "README.md": "0f940cf8cf5c68fd571fd177bf9448d6e3afae68bda8597a24bc3a289e3fabd8",
+    "README.md": "90c89fc3dd0c6a4c7c99ff3d6d87604369a940e5da60dcf46c3ebb43841b6539",
     "SOURCE_PROVENANCE.json": "a343f2e88d49888006e0beb8d562b4d87a435c1fdef8f9e7f5dde607b913be85",
     "check_environment.py": "44a676a2d098f276f75f3c4a2b65a33f370d28d163e109b374aeae986f8f0fd2",
+    "compare_runs.py": "46305a243262e8893035069e4209d47bf3252899a4892fede9bcf460a8b82c89",
     "demo.py": "b68192971455dde2858a00cd88f8c980fa00f0108ae3404ae54c9c55dea29bfe",
     "expected.json": "1593479d66b80cda28475227badd9f7594fdbe034ff659088bc076b1348eb1fa",
     "install_system_dependencies.sh": "f322d11ba4d8313222b197e511e9796b8a2df9cede4f534386cbd1acc7a9ac01",
@@ -27,9 +28,11 @@
     "map/registry.json": "475cf19faf77627c920b6249a7a9a4b8a81253014ec5c5c7e8e1cd9056627872",
     "map/semantic.json": "6b4ec677f00b17571f7a8b0455095b4e061338b085efca610efab22efddc84dc",
     "map/topology.json": "4721545f84a8be85196b500ba867c045c45fc1e8479f46864bf7c3a76a62e5e5",
+    "path_evidence.py": "209e545270123fad826fa79ffba612ca3dd55b0db3e03bdc8824e098f6268e7b",
     "probe.py": "eb24679cdc0894989beb0cdaeb6755239f03a38d19dbb7fd8e101bd1a50fe005",
     "render_result.py": "ed76da42b0b1983f3074ef04bdab56dcbfbde372876053e6a32c3f55e1afe12d",
     "requirements.lock": "9886c3f8285203921e75094dffcfe5e5d4a78372adac02cb5e742f37152c7f83",
+    "result_limits.py": "c394e21332a82a7810a666a50716326f40893e28109d8731d191c49a2063bc39",
     "runtime/nav2_sdk/SOURCE.json": "44cf126970356a7ad05f4cc6a58106c60802ad0e31341af7608c65903a0d137b",
     "runtime/nav2_sdk/lib/libmap_io.so": "6078f73a2f6b91f9668394519d210895f0dcfc8a113013bb1129ea8caeba5cc4",
     "runtime/nav2_sdk/lib/libmap_server_core.so": "5bc57e1bbfec962d79d48e0f3115ff7bc321688e80a8ea7a3b2c1252d5e9b0b8",
@@ -1686,6 +1689,6 @@
     "runtime/v5/src/three_yd_v5/recovery.py": "0dc7c34028cd1f095852c31c0a3ea274e797ee21e63d48d98de7e13d241cbe80",
     "runtime/v5/src/three_yd_v5/rectangle_bridge.py": "7cb61728aa75be32e73442f44ef07c296b2697e23e115caa82f783e6d85e5874",
     "runtime/v5/src/three_yd_v5/topology.py": "42710dbe8acd1b4d2f87e06a05c098bc543f706037bb4596b7c04359ff6b6737",
-    "validate_result.py": "1dac7529269afeea4e28f654f88a9a75606bac113be16301a175aa47a4f96475"
+    "validate_result.py": "696ac473e117df3f36cad742eb796449349c65f121d4624a3a1ed9f73e44d206"
   }
 }

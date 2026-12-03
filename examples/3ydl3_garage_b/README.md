@@ -80,6 +80,28 @@ python3 examples/3ydl3_garage_b/demo.py --verify-only
 .demo-venv/bin/python examples/3ydl3_garage_b/validate_result.py /tmp/garage-b-fixed10/run --queries Q01 Q02 Q03 Q04 Q05 Q06 Q07 Q08 Q09 Q10
 ```
 
+### 离线比较两份固定十组 CI 附件
+
+分别解压两次运行的附件，然后在仓库根目录执行以下命令。摘要模式只需 Python 3.8+ 标准库。
+
+```bash
+python3 examples/3ydl3_garage_b/compare_runs.py /tmp/baseline-artifact /tmp/candidate-artifact \
+  --before-label '基线运行' --after-label '候选运行' -o /tmp/garage-b-comparison.md
+```
+
+目录可以是附件根目录或其中的 `demo-results/`。比较器读取 `validation.json`、`run/protocol.json` 和 `run/summary.json`，按 Q01–Q10 对齐，核对地图与查询集摘要，并列出长度、曲率上界、精确端点、实际 ACK、曲线绑定和每条路径的完整文件摘要。摘要变化说明文件字节有差异，逐点比较需要原始 `path.npy`。
+
+有原始点列的附件可使用下列命令。工作流会在固定十组的附件中保留每个 `run/cases/Qxx_1/path.npy`。旧附件只含摘要时，使用上面的命令。
+
+```bash
+.demo-venv/bin/python examples/3ydl3_garage_b/compare_runs.py /tmp/baseline-artifact /tmp/candidate-artifact \
+  --compare-paths -o /tmp/garage-b-paths.md
+```
+
+点列模式先按各自的 `validation.json` 校验 20 个文件的 SHA-256。对采样数相同的路径，报告逐序号的变化点数、最大平面位移（米）和最短航向角差（弧度）。采样数不同时列出两侧数量，避免将不同序号的点强行对应。点列差异作为复核线索，路径原有验收条件决定退出状态。
+
+退出码 0 表示两侧记录完整且摘要符合验收条件，1 表示报告列出了重复、缺组或验收异常，2 表示文件缺失、格式错误或输入绑定不匹配。省略 `-o` 时 Markdown 输出到终端。
+
 查看自己这次运行的结果图：
 
 ```bash
