@@ -1,4 +1,7 @@
 *.patch -whitespace
+# The garage demo verifies SHA-256 over the exact bytes checked out from Git.
+examples/3ydl3_garage_b/** -text
+
 # Preserve accepted/vendored source bytes, including upstream whitespace.
 examples/3ydl3_garage_b/runtime/** -whitespace
 
