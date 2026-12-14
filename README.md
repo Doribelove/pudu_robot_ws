@@ -1,20 +1,42 @@
 # 3YDL3 · 三层机器人全局规划
 
-## 当前稳定工程交付：3YDL3-V13-P6
+## 3YDL3-V13-P6 · 当前主版本
 
-固定算法提交 **`d8c01c5a71a67c2e85c250e8a8148bda9724dc68`**，配置 **`profile=p6` / `H-I`**。L1 选择通道，L2 采用增量 D* 几何搜索，L3 进行三次 B 样条与信赖域 SQP 连续优化。
+固定算法提交 **`d8c01c5a71a67c2e85c250e8a8148bda9724dc68`**，配置 **`profile=p6` / `H-I`**。L1 从道路拓扑或自由空间粗图选择通道，L2 使用 EventDStar 搜索二维参考线，L3 通过三次 B 样条和信赖域 SQP 优化整条路径。
 
 [交付代码](3YDL3-V13-P6-delivery/README.md) · [架构说明](3YDL3-V13-P6-delivery/ARCHITECTURE.md) · [运行与复现](3YDL3-V13-P6-delivery/RUNNING.md) · [本版实验结果](3YDL3-V13-P6-delivery/report/RESULTS.md)
 
-交付包包括固定源码、运行补充资产、验证和复现工具。十图原配套 100Q 三轮静态回归 **300/300 成功**，其中 297 次精确、3 次容差；独立四臂补证中完整 P6 为 **100/100 成功**。两批结果分别记录。
+### 双区模拟地库 B · 20 组 A2B 全局规划
+
+在 356.20 m × 112.55 m 的静态模拟地库中，两个停车区由两条斜向通道连接。20 组起终位姿分别规划三轮，**60/60 次精确通过**。每组导出的路径和航向三轮一致。
+
+[在线交互对照](https://doribelove.github.io/garage-b/) · [实验报告 PDF](examples/p6_garage_b/report/garage-b.pdf) · [地图、生成器和复测步骤](examples/p6_garage_b/README.md) · [20 条轨迹](examples/p6_garage_b/results/paths) · [60 次计时](examples/p6_garage_b/results/runs.csv)
+
+![双区模拟地库的 20 条全局路径](examples/p6_garage_b/results/routes.png)
+
+蓝线和橙线各为 5 条跨区路径，绿线和紫线各为 5 条区内路径。空心圆为起点，实心圆为终点。
+
+| 静态首规样本 | 精确 / 容差 | 请求 P50 | 请求 P95 | 结果 |
+|---|---:|---:|---:|---|
+| 新版模拟地库 B，20 组 × 3 轮 | 60 / 0 | 0.692 s | 1.015 s | [逐组质量](examples/p6_garage_b/results/queries.csv) |
+| P6 原十图回归，100 组 × 3 轮 | 297 / 3 | 0.857 s | 3.674 s | [验收记录](3YDL3-V13-P6-delivery/report/RESULTS.md) |
+
+两批分别统计。请求计时包含搜索、恢复、同步和终验，排除地图加载与服务启动。新版 B 图只使用静态栅格，车道掩膜用于事后分析。
+
+### 快速复核
+
+以下命令仅需 Python 3.8 以上版本的标准库。第一步校验冻结交付包，第二步根据地图、位姿、路径点和计时记录重算关键指标。
 
 ```bash
 git clone --branch main https://github.com/Doribelove/pudu_robot_ws.git
-cd pudu_robot_ws/3YDL3-V13-P6-delivery
-python3 verify_delivery.py
+cd pudu_robot_ws
+python3 3YDL3-V13-P6-delivery/verify_delivery.py
+python3 examples/p6_garage_b/verify_results.py
 ```
 
-地图、原配套 Q 和 ROS/Nav2 环境按[依赖清单](3YDL3-V13-P6-delivery/docs/DEPENDENCIES.json)取得。原 V11-r4 合成地库 B 可运行示例继续保留，使用方法见下文。
+重新运行规划器需要 ROS 2 Humble、Nav2 和 P6 外部运行基座。见[新版地库运行说明](examples/p6_garage_b/README.md#重新运行规划器)。原版地图与环境依赖见[交付清单](3YDL3-V13-P6-delivery/docs/DEPENDENCIES.json)。
+
+## 历史可运行示例 · V11-r4
 
 [![Public example](https://github.com/Doribelove/pudu_robot_ws/actions/workflows/public-demo.yml/badge.svg)](https://github.com/Doribelove/pudu_robot_ws/actions/workflows/public-demo.yml)
 [可运行示例](examples/3ydl3_garage_b/README.md) · [许可范围](LICENSING.md) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [复现验证](docs/public-demo/VALIDATION.md) · [上游维护](docs/UPSTREAM_MAINTENANCE.md)
@@ -32,7 +54,7 @@ A reproducible three-layer global-planning research example: semantic route sele
 
 ![合成地库 B / Q01 实际输出](examples/3ydl3_garage_b/map/q01-preview.png)
 
-## 第一次运行
+### 首次运行 V11-r4
 
 支持 **Ubuntu 22.04、Linux x86_64、Python 3.10、ROS 2 Humble**。建议至少 4 GiB 可用内存。
 先按[示例说明](examples/3ydl3_garage_b/README.md)安装固定 ROS/Nav2 依赖，然后：
@@ -55,15 +77,15 @@ python3 examples/3ydl3_garage_b/demo.py --verify-only
 
 运行器在私有命名空间内处理历史绝对路径，可从任意检出目录运行。它使用包内源码与合成地图，不读取原研究工作区。依赖、故障排查、完整十组预期值和原生重编译见[示例 README](examples/3ydl3_garage_b/README.md)。
 
-## 适用范围与当前版本
+### V11-r4 示例的适用范围
 
-当前公开入口是 **V11-r4 public demo.1**，发布范围为合成地库 B 的静态完整参考规划。最小转弯半径 0.40 m；车体半长/半宽 0.265/0.225 m。示例十组均使用精确端点。
+这个独立示例使用 **V11-r4 public demo.1**，发布范围为合成地库 B 的静态完整参考规划。最小转弯半径 0.40 m；车体半长/半宽 0.265/0.225 m。示例十组均使用精确端点。
 
 原 r4 十图三轮验收为 300/300 政策内成功，其中 297 次精确、3 次既有容差；这与公开示例的十组复现是两个样本范围。r4 在另一张非语义大地图上仍有明显绕路，不能宣称全局最优或任务书路径质量已全部验收。r5 目前是独立实验候选。
 
-本项目验证静态全局参考规划，不包含连续控制或实车安全认证。Python 端仍保存全图，L3 为完整路线曲线规划；没有移动窗口或线上全图 Smac 搜索回退。地图/服务加载不计入首次导航请求耗时，任务相关同步、恢复、真实 ACK 与严格终验均计入。
+V11-r4 示例验证静态全局参考规划，不包含连续控制或实车安全认证。Python 端仍保存全图，L3 为完整路线曲线规划；没有移动窗口或线上全图 Smac 搜索回退。地图/服务加载不计入首次导航请求耗时，任务相关同步、恢复、真实 ACK 与严格终验均计入。
 
-## 测试与开发
+### V11-r4 测试与开发
 
 ```bash
 OPENBLAS_NUM_THREADS=1 .demo-venv/bin/python -m pytest tests/public_demo -q

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Publish a new synthetic two-zone garage for the frozen P6 planner, with
+  a deterministic map generator, 20 fixed pose pairs, 60 exact static plans,
+  downloadable trajectories, an interactive report and a Python-only verifier.
+  The V11-r4 demonstration retains its own map, inputs and release checks.
+
 - Reject public-demo curve parameters outside the spline's base interval or in
   non-increasing order, matching the planner's certificate preconditions.
   Disable extrapolation when binding exported paths to their saved curves;

@@ -1,0 +1,967 @@
+{
+  "map_hash": "57d9478dc1209e07b80dcc213342d20cfcda880fc247ceeab32321c978b79bd4",
+  "query_set_id": "B-static-20-v1",
+  "seed": 20261213,
+  "queries": [
+    {
+      "query_id": "A2B-01",
+      "start": [
+        -27.5,
+        152.625,
+        -1.553796327
+      ],
+      "goal": [
+        -26.1,
+        69.625,
+        -1.553796327
+      ],
+      "category": "left",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          31,
+          25,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.20615528128087218,
+        "center_clearance_m": 3.8500001430511475,
+        "cell": [
+          509,
+          575
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          31,
+          108,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.9055385138137475,
+        "center_clearance_m": 4.339379787445068,
+        "cell": [
+          2169,
+          603
+        ]
+      },
+      "euclidean_m": 83.01180638921188,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "21d3f80dc261c6da1903777770c1c593d4a447c8fd25f04fdf7fc7e221c0bd83"
+    },
+    {
+      "query_id": "A2B-02",
+      "start": [
+        26.6,
+        -148.475,
+        1.587796327
+      ],
+      "goal": [
+        24.65,
+        -33.525,
+        1.587796327
+      ],
+      "category": "right",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          80,
+          327,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.3499999999999943,
+        "center_clearance_m": 4.483953952789307,
+        "cell": [
+          6531,
+          1657
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          80,
+          212,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 3.601388621073815,
+        "center_clearance_m": 3.549224853515625,
+        "cell": [
+          4232,
+          1618
+        ]
+      },
+      "euclidean_m": 114.96653861015386,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "b2ed22894354c22f31195123f73f066fdaed5f42d5512291889431fed090a9b8"
+    },
+    {
+      "query_id": "A2B-03",
+      "start": [
+        7.95,
+        66.225,
+        -1.553796327
+      ],
+      "goal": [
+        24.6,
+        -28.525,
+        -1.553796327
+      ],
+      "category": "cross",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          65,
+          112,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.5,
+        "center_clearance_m": 3.767364501953125,
+        "cell": [
+          2237,
+          1284
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          80,
+          207,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.10000000000000853,
+        "center_clearance_m": 3.859844923019409,
+        "cell": [
+          4132,
+          1617
+        ]
+      },
+      "euclidean_m": 96.20179312258166,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "ffcc645a4e3007e21a95231aa62ccc80e0d468438e8d1040ff54a917a261a594"
+    },
+    {
+      "query_id": "A2B-04",
+      "start": [
+        -9.15,
+        -46.075,
+        1.587796327
+      ],
+      "goal": [
+        -25.85,
+        55.625,
+        1.587796327
+      ],
+      "category": "cross",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          46,
+          224,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 4.251176307799995,
+        "center_clearance_m": 3.9059693813323975,
+        "cell": [
+          4483,
+          942
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          31,
+          122,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 1.557241150239755,
+        "center_clearance_m": 3.678759813308716,
+        "cell": [
+          2449,
+          608
+        ]
+      },
+      "euclidean_m": 103.0620201626186,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "f8506494b75889a3e1f10c93188513ab0d1e4c93ad1a606b330572fcbf367099"
+    },
+    {
+      "query_id": "A2B-05",
+      "start": [
+        -43.9,
+        117.325,
+        -1.553796327
+      ],
+      "goal": [
+        7.65,
+        85.225,
+        -1.553796327
+      ],
+      "category": "left",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          14,
+          60,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.2549509756796415,
+        "center_clearance_m": 3.796124219894409,
+        "cell": [
+          1215,
+          247
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          65,
+          93,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 2.5019992006393608,
+        "center_clearance_m": 3.7764344215393066,
+        "cell": [
+          1857,
+          1278
+        ]
+      },
+      "euclidean_m": 60.727362037223386,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "c0c7c446ba39fe89059f0f52f32a8c6f9d700da7298ebfab1ae5a38c2879aff4"
+    },
+    {
+      "query_id": "A2B-06",
+      "start": [
+        7.5,
+        -24.775,
+        -1.553796327
+      ],
+      "goal": [
+        42.65,
+        -91.225,
+        -1.553796327
+      ],
+      "category": "right",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          63,
+          203,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.7071067811865476,
+        "center_clearance_m": 3.686279296875,
+        "cell": [
+          4057,
+          1275
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          97,
+          270,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.5,
+        "center_clearance_m": 3.706744432449341,
+        "cell": [
+          5386,
+          1978
+        ]
+      },
+      "euclidean_m": 75.17396490807172,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "c81c7b215397bbea37ff2d66da70ad3c151540c600a0a6c9f0d5fad4f89d1213"
+    },
+    {
+      "query_id": "A2B-07",
+      "start": [
+        -27.0,
+        123.625,
+        -1.553796327
+      ],
+      "goal": [
+        -8.45,
+        -86.075,
+        -1.553796327
+      ],
+      "category": "cross",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          31,
+          54,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.4527692569068596,
+        "center_clearance_m": 3.599224805831909,
+        "cell": [
+          1089,
+          585
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          46,
+          264,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 3.8897300677553486,
+        "center_clearance_m": 3.700000047683716,
+        "cell": [
+          5283,
+          956
+        ]
+      },
+      "euclidean_m": 210.5188649503887,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "d6ed5080b3c9e8aa5c7f65dfafe595400358c1865539805ca4d91a76ed3ce53e"
+    },
+    {
+      "query_id": "A2B-08",
+      "start": [
+        26.15,
+        -121.475,
+        1.587796327
+      ],
+      "goal": [
+        7.15,
+        114.225,
+        1.587796327
+      ],
+      "category": "cross",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          80,
+          300,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 1.7564168070250301,
+        "center_clearance_m": 3.799999952316284,
+        "cell": [
+          5991,
+          1648
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          65,
+          64,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 2.071834935510022,
+        "center_clearance_m": 3.837054491043091,
+        "cell": [
+          1277,
+          1268
+        ]
+      },
+      "euclidean_m": 236.4645639414075,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "e7eedb00cb79a0ba7ae5ea6e53f13ba2bc1d02723334c3086370a3d96766d4ce"
+    },
+    {
+      "query_id": "A2B-09",
+      "start": [
+        8.3,
+        45.225,
+        1.587796327
+      ],
+      "goal": [
+        -10.1,
+        128.925,
+        1.587796327
+      ],
+      "category": "left",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          65,
+          133,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 2.750454507895013,
+        "center_clearance_m": 3.4976747035980225,
+        "cell": [
+          2657,
+          1291
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          48,
+          49,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 2.5811818998280387,
+        "center_clearance_m": 4.347508430480957,
+        "cell": [
+          983,
+          923
+        ]
+      },
+      "euclidean_m": 85.69859975518855,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "d6b2c90b3fa001117cadeea4857ee9083ba2528e798a82d702c5928df0ded506"
+    },
+    {
+      "query_id": "A2B-10",
+      "start": [
+        -25.9,
+        -58.375,
+        -1.553796327
+      ],
+      "goal": [
+        43.3,
+        -128.225,
+        -1.553796327
+      ],
+      "category": "right",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          29,
+          236,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.8631338250815975,
+        "center_clearance_m": 3.648449659347534,
+        "cell": [
+          4729,
+          607
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          97,
+          307,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.3041381265148937,
+        "center_clearance_m": 3.648449659347534,
+        "cell": [
+          6126,
+          1991
+        ]
+      },
+      "euclidean_m": 98.32427218138966,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "76bc9e764a4b8ec3467f5dcaaca850e09e88336fbf3db6cfebd026a633a86538"
+    },
+    {
+      "query_id": "A2B-11",
+      "start": [
+        -43.35,
+        84.375,
+        -1.553796327
+      ],
+      "goal": [
+        -25.65,
+        -74.375,
+        -1.553796327
+      ],
+      "category": "cross",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          14,
+          93,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 1.8506755523321405,
+        "center_clearance_m": 3.577984571456909,
+        "cell": [
+          1874,
+          258
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          29,
+          252,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.3354101966249653,
+        "center_clearance_m": 4.318139553070068,
+        "cell": [
+          5049,
+          612
+        ]
+      },
+      "euclidean_m": 159.7336924383832,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "7451eabaee18b616eae8b6545a7718b8a79804229bc336fbc5bc360e4b0eac1f"
+    },
+    {
+      "query_id": "A2B-12",
+      "start": [
+        42.95,
+        -108.225,
+        1.587796327
+      ],
+      "goal": [
+        -9.5,
+        92.925,
+        1.587796327
+      ],
+      "category": "cross",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          97,
+          287,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 2.0554804791094443,
+        "center_clearance_m": 3.418914794921875,
+        "cell": [
+          5726,
+          1984
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          48,
+          85,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 1.4142135623730718,
+        "center_clearance_m": 3.6000001430511475,
+        "cell": [
+          1703,
+          935
+        ]
+      },
+      "euclidean_m": 207.8757441357697,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "ac0dd83eb8590cc7204d60a8cee20dda957563a3c363e9b1601f5e2baf729784"
+    },
+    {
+      "query_id": "A2B-13",
+      "start": [
+        33.2,
+        110.675,
+        0.017
+      ],
+      "goal": [
+        -42.8,
+        52.375,
+        -1.553796327
+      ],
+      "category": "left",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          91,
+          68,
+          "N"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 1.0999999999999943,
+        "center_clearance_m": 4.10906982421875,
+        "cell": [
+          1348,
+          1789
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          14,
+          125,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.6519202405202703,
+        "center_clearance_m": 4.7276611328125,
+        "cell": [
+          2514,
+          269
+        ]
+      },
+      "euclidean_m": 95.78564610629299,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "0648415c26dceb9d404e0393e5051b514c1ab2e993ddf6ddd4d35d5efbeb7f88"
+    },
+    {
+      "query_id": "A2B-14",
+      "start": [
+        -42.55,
+        -80.675,
+        -1.553796327
+      ],
+      "goal": [
+        7.7,
+        -36.775,
+        1.587796327
+      ],
+      "category": "right",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          12,
+          258,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 2.0006249023742555,
+        "center_clearance_m": 3.9945740699768066,
+        "cell": [
+          5175,
+          274
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          63,
+          215,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.6726812023536827,
+        "center_clearance_m": 3.9173645973205566,
+        "cell": [
+          4297,
+          1279
+        ]
+      },
+      "euclidean_m": 66.7253512542272,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "e6762c5f2443d212a1a240990efb49fe9934d0e993e05df6da9dcfebafd3f5ac"
+    },
+    {
+      "query_id": "A2B-15",
+      "start": [
+        6.5,
+        151.225,
+        -1.553796327
+      ],
+      "goal": [
+        42.0,
+        -54.225,
+        -1.553796327
+      ],
+      "category": "cross",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          65,
+          27,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.9513148795220677,
+        "center_clearance_m": 3.549999952316284,
+        "cell": [
+          537,
+          1255
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          97,
+          233,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.09999999999999432,
+        "center_clearance_m": 4.084727764129639,
+        "cell": [
+          4646,
+          1965
+        ]
+      },
+      "euclidean_m": 208.4944903348767,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "9384948fedef1ab458733c406ec2fcbf5127199d79b8e5704faea070369c97bf"
+    },
+    {
+      "query_id": "A2B-16",
+      "start": [
+        8.25,
+        -68.775,
+        1.587796327
+      ],
+      "goal": [
+        -26.5,
+        93.625,
+        1.587796327
+      ],
+      "category": "cross",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          63,
+          247,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.6670832032063065,
+        "center_clearance_m": 3.679534912109375,
+        "cell": [
+          4937,
+          1290
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          31,
+          84,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 1.3009611831257801,
+        "center_clearance_m": 4.136427402496338,
+        "cell": [
+          1689,
+          595
+        ]
+      },
+      "euclidean_m": 166.07625507579343,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "e83593a7d42ddecebf59548d198719f2498d97315f14c65c482466cf4ccfb46b"
+    },
+    {
+      "query_id": "A2B-17",
+      "start": [
+        -10.35,
+        144.925,
+        -1.553796327
+      ],
+      "goal": [
+        24.5,
+        93.525,
+        -1.553796327
+      ],
+      "category": "left",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          48,
+          33,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 3.2638167840735175,
+        "center_clearance_m": 3.9000000953674316,
+        "cell": [
+          663,
+          918
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          82,
+          85,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 1.650000000000034,
+        "center_clearance_m": 3.700000047683716,
+        "cell": [
+          1691,
+          1615
+        ]
+      },
+      "euclidean_m": 62.10058373316632,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "7cee70052aa21d760bf03e4e82005499aceec81ca322e4c932ee0a4caf16ed4a"
+    },
+    {
+      "query_id": "A2B-18",
+      "start": [
+        41.75,
+        -37.225,
+        -1.553796327
+      ],
+      "goal": [
+        -9.05,
+        -109.075,
+        -3.124592654
+      ],
+      "category": "right",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          97,
+          216,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.36400549446401886,
+        "center_clearance_m": 3.5090699195861816,
+        "cell": [
+          4306,
+          1960
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          45,
+          287,
+          "S"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 1.0816653826391904,
+        "center_clearance_m": 3.788604736328125,
+        "cell": [
+          5743,
+          944
+        ]
+      },
+      "euclidean_m": 87.99467313423011,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "90fb63171046de7329853ce4a21604b579e1ef7a5199a5d4b33f43fb57c2f48a"
+    },
+    {
+      "query_id": "A2B-19",
+      "start": [
+        -27.3,
+        139.625,
+        -1.553796327
+      ],
+      "goal": [
+        26.5,
+        -141.475,
+        -1.553796327
+      ],
+      "category": "cross",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          31,
+          38,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.8062257748298665,
+        "center_clearance_m": 3.678759813308716,
+        "cell": [
+          769,
+          579
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          80,
+          320,
+          "E"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 2.915475947422664,
+        "center_clearance_m": 4.4659624099731445,
+        "cell": [
+          6391,
+          1655
+        ]
+      },
+      "euclidean_m": 286.2021138985525,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "398a9d24a4095945526331e197812f6966ef1ec15f020468725db0d636423c22"
+    },
+    {
+      "query_id": "A2B-20",
+      "start": [
+        -8.2,
+        -100.075,
+        1.587796327
+      ],
+      "goal": [
+        -43.75,
+        107.325,
+        1.587796327
+      ],
+      "category": "cross",
+      "seed": 20261213,
+      "validation_status": "VALID",
+      "start_detail": {
+        "design_pose": [
+          46,
+          278,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 0.5830951894845285,
+        "center_clearance_m": 3.847674608230591,
+        "cell": [
+          5563,
+          961
+        ]
+      },
+      "goal_detail": {
+        "design_pose": [
+          14,
+          70,
+          "W"
+        ],
+        "offset_m": 0.0,
+        "attachment_distance_m": 2.0099751242241775,
+        "center_clearance_m": 3.2689149379730225,
+        "cell": [
+          1415,
+          250
+        ]
+      },
+      "euclidean_m": 210.42471931785963,
+      "region_preference": "none",
+      "expected_reachability": "reachable_positive",
+      "case_sha256": "3bb124c0f6ae61671a783ba7a0a36358209b1ce40a222bc271af34bf077cfa58"
+    }
+  ]
+}

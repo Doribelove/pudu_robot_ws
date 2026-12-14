@@ -7,3 +7,10 @@ examples/3ydl3_garage_b/runtime/** -whitespace
 
 # Preserve the frozen P6 delivery bytes and component notices.
 3YDL3-V13-P6-delivery/** -text -filter
+
+# Keep input hashes stable across CRLF and LF checkouts.
+examples/p6_garage_b/map/*.pgm binary
+examples/p6_garage_b/map/*.yaml -text
+examples/p6_garage_b/queries.json -text
+examples/p6_garage_b/results/**/*.csv text eol=lf
+examples/p6_garage_b/report/index.html -diff

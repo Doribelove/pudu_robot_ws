@@ -10,9 +10,9 @@
   "architecture": "3YDL3-V13-P6-delivery/ARCHITECTURE.md",
   "running": "3YDL3-V13-P6-delivery/RUNNING.md",
   "report": "3YDL3-V13-P6-delivery/report/RESULTS.md",
-  "updated_on": "2026-11-16",
+  "updated_on": "2026-12-14",
   "package_source_publication_commit": "4433d59493593a459da51964eec328d4202e3d1c",
-  "package_git_tree": "18d6cf89c4d5306df66330911de87ed3f8a67fe1",
+  "package_git_tree": "e67fb9ebbfbd939856ef346cb52c943ec25d3fa7",
   "fixed_source_files": 449,
   "runtime_assets": 16,
   "algorithm_changes": false,
@@ -21,7 +21,7 @@
     "public_release": "3ydl3-v11r4-demo.1",
     "path": "examples/3ydl3_garage_b",
     "branch": "main",
-    "publication_scope": "r4 synthetic-garage-B runnable example",
+    "publication_scope": "Historical V11-r4 synthetic-garage-B runnable example",
     "maps_included": [
       "3yd_synth_twinwing_b_v1"
     ],
@@ -43,5 +43,23 @@
     "research_acceptance_scope": "r4 ten maps x fixed10 x three rounds: 297 exact + 3 tolerant; separate from this demo",
     "experimental_candidate": "V11-r5; not the accepted public release",
     "historical_project": "research/3ydl3_v11_r3"
+  },
+  "package_source_publication_tree": "18d6cf89c4d5306df66330911de87ed3f8a67fe1",
+  "primary_example": {
+    "version": "3YDL3-V13-P6",
+    "path": "examples/p6_garage_b",
+    "entry": "examples/p6_garage_b/README.md",
+    "report": "examples/p6_garage_b/report/garage-b.pdf",
+    "interactive": "https://doribelove.github.io/garage-b/",
+    "mode": "static_map_only",
+    "queries": 20,
+    "rounds": 3,
+    "exact": 60,
+    "tolerant": 0,
+    "wall_seconds": {
+      "p50": 0.692,
+      "p95": 1.015
+    },
+    "map_sha256": "57d9478dc1209e07b80dcc213342d20cfcda880fc247ceeab32321c978b79bd4"
   }
 }
