@@ -6,6 +6,14 @@
 
 [交付代码](3YDL3-V13-P6-delivery/README.md) · [架构说明](3YDL3-V13-P6-delivery/ARCHITECTURE.md) · [运行与复现](3YDL3-V13-P6-delivery/RUNNING.md) · [本版实验结果](3YDL3-V13-P6-delivery/report/RESULTS.md)
 
+### P6 · 三层全局规划演示
+
+[![播放 P6 三层全局规划演示，模拟地库 B 的粗图、参考线与最终路径分层展开](docs/media/p6-planner-poster.jpg)](https://doribelove.github.io/projects/#p6-video)
+
+[▶ 播放三层规划演示 · 19.2 秒](https://doribelove.github.io/projects/#p6-video) · [MP4 · 1080p](https://doribelove.github.io/media/p6-planner.mp4)
+
+以模拟地库 B 第 19 组任务为例，沿 296.15 米跨区路径展示粗图选路、参考线搜索与曲线优化。片尾汇总三张地图、40 组任务的 120 次静态规划结果。
+
 ### 双区模拟地库 B · 20 组 A2B 全局规划
 
 在 356.20 m × 112.55 m 的静态模拟地库中，两个停车区由两条斜向通道连接。20 组起终位姿分别规划三轮，**60/60 次精确通过**。每组导出的路径和航向三轮一致。
