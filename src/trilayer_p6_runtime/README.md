@@ -43,10 +43,10 @@ These bounded synthetic cases are not complete P6 equivalence, hardware/ARM
 coverage or performance benchmarks. Full license/rosdep/release auditing and
 matched-input broader regression remain release gates. No apt release was made.
 
-The conservative Python envelope contains research benchmark defaults, inventoried
-in `resources/unresolved_historical_paths.json`. Explicit runtime guards block
-unsupported benchmark/storage-crop entrypoints before their private-path I/O;
-the shared adaptive-corridor geometry function remains unchanged.
+Three benchmark defaults now point to a package-relative, absent `.research-disabled` directory.
+The former locations and local fixture identifiers have been removed. The inventory in `resources/unresolved_historical_paths.json`
+records the replacements. Runtime guards reject unsupported research entry points.
+The shared adaptive-corridor geometry function remains unchanged.
 
 ## Real service milestone (2026-11-17)
 

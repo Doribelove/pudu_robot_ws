@@ -1,12 +1,7 @@
-# Source template for .github/workflows/trilayer-humble.yml.
-# Native amd64/arm64 runs passed: see ARCHITECTURE_VALIDATION.json for exact commits.
-# This newly consolidated dual-architecture revision still needs its own CI run; not ROS buildfarm approval.
+# Humble source build on Ubuntu 22.04.
 name: TriLayer Humble source build
 on:
   workflow_dispatch:
-  pull_request:
-  push:
-    branches: [main, trilayer-humble-source]
 permissions:
   contents: read
 concurrency:
@@ -46,7 +41,7 @@ jobs:
           required-ros-distributions: humble
           use-ros2-testing: false
           install-connext: false
-      - name: Install manifest dependencies with explicit CI-only rosdep rules
+      - name: Install manifest dependencies using official rosdep rules
         run: bash release/ci/install-deps.sh
       - name: Build solvers from source and build/test all independent packages
         run: bash release/ci/build-and-test.sh

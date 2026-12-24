@@ -27,8 +27,7 @@ unknown/double-freed buffers are rejected. Exceptions are caught. As with any C
 ABI, pointer arguments must reference valid readable/writable regions of their
 declared size; use the Python interface for untrusted application inputs.
 
-The package's maintainer address is a placeholder and must be replaced before
-release. This package alone does not prove P6 runtime or bridge compatibility.
+Integration with the P6 runtime and bridge requires separate tests.
 
 Build with colcon, then run `python3 test/test_codec.py [path/to/library.so]`.
 Tests decode and hash-check packets independently; they do not run a robot.

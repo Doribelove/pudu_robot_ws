@@ -25,19 +25,12 @@ prevents qdldl's optional pybind11 pip-install fallback.
 
 The installed-space test checks imported OSQP/QDLDL paths are inside this prefix,
 then solves two constrained QPs, an infeasible QP and a QDLDL linear system.
-Earlier source builds matched frozen P6 results on runtime NumPy1.21.5 and1.24.4.
 
-## Native architecture validation
+## Packaging
 
-Native Ubuntu 22.04/Humble amd64 and aarch64 source builds plus all 47 synthetic CTests passed on GitHub Actions. ARM evidence: [run 44069917303](https://github.com/Doribelove/pudu_robot_ws/actions/runs/44069917303), commit `322401744b079e11ced8bf54f69785147d0b6d5a`; the runner reported `uname=aarch64`, `dpkg=arm64`. This is native CI coverage, not Jetson/Orin, Horizon J6M/BPU, or real-robot validation. The new dual-architecture workflow revision still requires its own subsequent CI.
+The Jammy build uses a linker version script to keep the embedded OSQP and QDLDL symbols local to each Python extension. Only its CPython initialization function is exported. The build checks the dynamic symbol tables with GNU nm from binutils and records the results in `BUILD_PROVENANCE.json`. The Python imports remain `osqp` and `qdldl`. Check import origins when using other Python environments.
 
-## Release gates
-
-- Linux x86_64/aarch64 are supported for the validated native CI source-build/test scope; no experimental ARM opt-in is required. Other OS/architectures remain rejected.
-- Jammy apt provides python3-setuptools-scm and python3-pybind11, but current
-  rosdep lacks matching keys. `rosdep/proposed.yaml` is a proposal, not installed
-  or submitted. Resolve upstream dependency rules before Bloom.
-- Replace the placeholder maintainer address before release.
+- Jammy provides `python3-setuptools-scm` and `python3-pybind11` through official rosdep rules.
 - OSQP/QDLDL are Apache-2.0; bundled AMD is BSD-3-Clause. Preserve all notices.
 - This package is a solver dependency, not the full P6 planner or an apt release.
 

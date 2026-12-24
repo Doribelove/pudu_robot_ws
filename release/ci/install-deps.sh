@@ -19,9 +19,6 @@ sudo apt-get install -y --no-install-recommends \
   python3-dev python3-yaml python3-setuptools python3-wheel
 # setup-ros may already have initialized rosdep. Never overwrite its defaults.
 if [[ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]]; then sudo rosdep init; fi
-# These four mappings are a local CI workaround, NOT evidence of upstream acceptance.
-printf 'yaml file://%s/release/ci/rosdep-ci.yaml\n' "$root" | \
-  sudo tee /etc/ros/rosdep/sources.list.d/10-trilayer-ci.list
 rosdep update --rosdistro humble
 set +u
 source /opt/ros/humble/setup.bash
@@ -29,11 +26,10 @@ set -u
 rosdep install --from-paths "$root/src" --ignore-src --rosdistro humble -y
 rosdep check --from-paths "$root/src" --ignore-src --rosdistro humble
 # Fail early if the required official Jammy toolchain is unavailable; no curl/rustup fallback.
-/usr/bin/rustc-1.85 --version
-/usr/bin/cargo-1.85 --version
-apt-cache policy rustc-1.85 cargo-1.85 python3-setuptools-scm python3-pybind11 \
+/usr/bin/rustc-1.91 --version
+/usr/bin/cargo-1.91 --version
+apt-cache policy rustc-1.91 cargo-1.91 python3-setuptools-scm python3-pybind11 \
   > "$root/.ci_ws/evidence/apt-policy.txt"
 dpkg-query -W -f='${binary:Package}\t${Version}\n' \
-  'ros-humble-*' rustc-1.85 cargo-1.85 python3-setuptools-scm python3-pybind11 \
+  'ros-humble-*' rustc-1.91 cargo-1.91 python3-setuptools-scm python3-pybind11 \
   > "$root/.ci_ws/evidence/installed-dependencies.tsv"
-cp "$root/release/ci/rosdep-ci.yaml" "$root/.ci_ws/evidence/CI_ONLY_NOT_UPSTREAM_rosdep.yaml"

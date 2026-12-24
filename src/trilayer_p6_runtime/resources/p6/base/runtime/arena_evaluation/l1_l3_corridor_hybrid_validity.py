@@ -31,14 +31,14 @@ from .planner_benchmark.models import Query
 from .topology import preprocess_static_map
 
 
-ROOT = Path("/home/robot/pudu_robot_ws")
-MAP_ID = "mentor_map_20260825_005"
+ROOT = Path(__file__).resolve().parent / ".research-disabled"
+MAP_ID = "unavailable_fixture_01"
 WORLD = ROOT / "external/arena4_ws/src/arena/simulation-setup/worlds" / MAP_ID
 MAP_YAML = WORLD / "map/map.yaml"
 SCENARIO_JSON = WORLD / "scenarios/a2b_benchmark_20.json"
 BENCHMARK_JSON = ROOT / "benchmarks/arena_a2b_20/arena_a2b_benchmark_20.json"
 BENCHMARK_CSV = ROOT / "benchmarks/arena_a2b_20/arena_a2b_benchmark_20.csv"
-OUTPUT_NAME = "l1_l3_corridor_hybrid_mentor_map_20_validity_v3"
+OUTPUT_NAME = "unavailable_fixture_04"
 TASK_IDS = tuple(f"A2B-{index:02d}" for index in range(1, 21))
 PADDING_SCHEDULE = (2.0, 4.0, 6.0)
 BASELINE_PROFILE = "v2_repair_baseline"
@@ -138,7 +138,7 @@ def _load_topology(
     explicit_cache_root = cache_root is not None
     cache_root = (cache_root or (
         ROOT / "experiments/layered_planner_benchmark/"
-        "l1_l3_corridor_hybrid_mentor_map_20_cache_v1/topology_cache_shared"
+        "unavailable_fixture_05/topology_cache_shared"
     )).resolve()
     source_hash = sha256_file(Path(candidate.__file__).resolve().parent / "topology.py")
     # An explicitly supplied root is the cache's read/write owner.  Keeping
@@ -233,7 +233,7 @@ def _run_attempt(
         "cache_mode": cache_mode,
         "topology_cache_directory": str((topology_cache_dir or (
             ROOT / "experiments/layered_planner_benchmark/"
-            "l1_l3_corridor_hybrid_mentor_map_20_cache_v1/topology_cache_shared"
+            "unavailable_fixture_05/topology_cache_shared"
         )).resolve()),
     }, sort_keys=False), encoding="utf-8")
     (output / "source_manifest.yaml").write_text(yaml.safe_dump({"source_commit": source_commit, "source_hash": source_hash, "source_files": source_files, "map_sha256": ctx.map_sha256, "map_yaml_sha256": ctx.map_yaml_sha256, "task_metadata": task_meta, "query_hashes": {query.query_id: candidate._query_hash(query) for query in queries}}, sort_keys=False), encoding="utf-8")
@@ -259,7 +259,7 @@ def _run_attempt(
                 continue
         return float(np.percentile(values, percentile)) if values else 0.0
 
-    baseline_path = ROOT / "experiments/layered_planner_benchmark/l1_l3_corridor_hybrid_mentor_map_20_validity_v3/runs.csv"
+    baseline_path = ROOT / "experiments/layered_planner_benchmark/unavailable_fixture_04/runs.csv"
     baseline_rows = [row for row in _read_rows(baseline_path) if row.get("run_mode") == "measured"]
     measured_calls = sum(int(row.get("l3_prime_call_count") or 0) for row in measured)
     measured_fallbacks = sum(str(row.get("fallback_used")).lower() == "true" for row in measured)
@@ -321,8 +321,8 @@ def _finalize_root_summary(root: Path, attempt: Path) -> Path:
     measured = [row for row in rows if row.get("run_mode") == "measured"]
     valid = sum(str(row.get("final_valid_success", "")).lower() == "true" for row in measured)
     failures = collections.Counter(str(row.get("failure_code") or "") for row in measured if row.get("failure_code"))
-    baseline_path = ROOT / "experiments/layered_planner_benchmark/l1_l2_l3_vs_l1_l3prime_mentor_map_20_v1/two_layer/runs.csv"
-    three_path = ROOT / "experiments/layered_planner_benchmark/l1_l2_l3_vs_l1_l3prime_mentor_map_20_v1/three_layer/runs.csv"
+    baseline_path = ROOT / "experiments/layered_planner_benchmark/unavailable_fixture_06/two_layer/runs.csv"
+    three_path = ROOT / "experiments/layered_planner_benchmark/unavailable_fixture_06/three_layer/runs.csv"
     baseline = [row for row in _read_rows(baseline_path) if row.get("run_mode") == "measured"]
     three = [row for row in _read_rows(three_path) if row.get("run_mode") == "measured"]
     baseline_valid = sum(str(row.get("final_valid_success", "")).lower() == "true" for row in baseline)

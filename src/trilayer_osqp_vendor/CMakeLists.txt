@@ -15,7 +15,8 @@ add_custom_command(OUTPUT "${vendor_work}/complete.json"
     sources/osqp-0.6.7.post3.tar.gz sources/qdldl-0.1.7.post5.tar.gz
   VERBATIM)
 add_custom_target(vendor_extensions ALL DEPENDS "${vendor_work}/complete.json")
-install(DIRECTORY "${vendor_work}/python/" DESTINATION "${PYTHON_INSTALL_DIR}")
+install(DIRECTORY "${vendor_work}/python/" DESTINATION "${PYTHON_INSTALL_DIR}"
+  PATTERN "__pycache__" EXCLUDE PATTERN "*.pyc" EXCLUDE)
 install(FILES README.md LICENSE SOURCES_AND_LICENSES.json DESTINATION share/${PROJECT_NAME})
 install(FILES "${vendor_work}/complete.json" DESTINATION share/${PROJECT_NAME} RENAME BUILD_PROVENANCE.json)
 install(DIRECTORY licenses/ DESTINATION share/${PROJECT_NAME}/licenses)

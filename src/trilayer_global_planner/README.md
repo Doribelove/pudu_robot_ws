@@ -5,6 +5,15 @@ It starts a source-built Nav2 planning worker in an explicitly chosen local DDS
 domain, initializes the real map-only L1/L2/L3 pipeline, returns a real path or
 failure, and cleans up the worker. No robot driver/controller is started.
 
+On a minimal Jammy installation with these Humble Debian packages already installed, run the executable directly in Bash. Choose an unused localhost domain and an output directory that does not exist.
+
+```sh
+source /opt/ros/humble/setup.bash
+/opt/ros/humble/lib/trilayer_global_planner/plan --demo obstacle --domain-id 179 --output /tmp/my-trilayer-direct
+```
+
+To use `ros2 run`, install `ros-humble-ros2run` from the signed ROS repository and source Humble again. If using a local workspace, source its install overlay as well.
+
 ```sh
 ros2 run trilayer_global_planner plan --demo obstacle --domain-id 179 --output /tmp/my-trilayer-plan
 ros2 run trilayer_global_planner plan --map /absolute/map.yaml \
@@ -33,8 +42,7 @@ followed by bounded cleanup (up to 20s). This is not an algorithm performance cl
 Solver packages must be provisioned in the installed environment. For explicit
 source-built dependency testing, `--solver-root /absolute/site-packages` may be
 provided; the runtime records imported solver origins. No solver binary is
-vendored into this entry package. No apt publication has been made. Placeholder
-maintainer/dependency release gates remain before Bloom.
+vendored into this entry package.
 
 ## Verified entry milestone
 

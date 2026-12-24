@@ -2,8 +2,8 @@
 Changelog for package trilayer_l3_core
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.1.0 (2026-12-24)
+------------------
 * Prepare the initial 0.1.0 ROS 2 Humble source package.
 * Preserve scoped upstream algorithm and third-party license provenance.
 * Package-specific tested behavior and limits are documented in README.md.

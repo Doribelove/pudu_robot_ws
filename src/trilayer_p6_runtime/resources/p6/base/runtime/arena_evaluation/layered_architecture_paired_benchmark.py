@@ -35,15 +35,15 @@ from .planner_benchmark.models import Query
 from .topology import preprocess_static_map
 
 
-ROOT = Path("/home/robot/pudu_robot_ws")
-DEFAULT_MAP_ID = "mentor_map_20260825_005"
-FOUR_X_MAP_ID = "mentor_map_20260825_005_4x_area"
+ROOT = Path(__file__).resolve().parent / ".research-disabled"
+DEFAULT_MAP_ID = "unavailable_fixture_01"
+FOUR_X_MAP_ID = "unavailable_fixture_07"
 MAP_ID = DEFAULT_MAP_ID
 MAP_YAML = ROOT / "external/arena4_ws/src/arena/simulation-setup/worlds" / MAP_ID / "map/map.yaml"
 SCENARIO_JSON = ROOT / "external/arena4_ws/src/arena/simulation-setup/worlds" / MAP_ID / "scenarios/a2b_benchmark_20.json"
 BENCHMARK_JSON = ROOT / "benchmarks/arena_a2b_20/arena_a2b_benchmark_20.json"
 BENCHMARK_CSV = ROOT / "benchmarks/arena_a2b_20/arena_a2b_benchmark_20.csv"
-OUTPUT_NAME = "l1_l2_l3_vs_l1_l3prime_mentor_map_20_v1"
+OUTPUT_NAME = "unavailable_fixture_06"
 TASK_IDS = tuple(f"A2B-{index:02d}" for index in range(1, 21))
 FOOTPRINT = legacy.FOOTPRINT
 TOPOLOGY_CACHE = "topology_cache_shared"
@@ -56,8 +56,8 @@ TIMEOUT_S = 5.0
 SMAC_PARAMETER_PROFILE = "lighter_smoother"
 OPTIMIZATION_PROFILE = "v7_candidate"
 OPTIMIZATION_STAGE = "step3_delta_map"
-HISTORICAL_3A_PAIRED_SUMMARY = ROOT / "experiments/layered_planner_benchmark/l1_l2_l3_vs_l1_l3prime_mentor_map_20_v1/paired_summary.csv"
-HISTORICAL_2A_CACHE_RUNS = ROOT / "experiments/layered_planner_benchmark/l1_l3_corridor_hybrid_mentor_map_20_cache_v1_cache_hit_full/runs.csv"
+HISTORICAL_3A_PAIRED_SUMMARY = ROOT / "experiments/layered_planner_benchmark/unavailable_fixture_06/paired_summary.csv"
+HISTORICAL_2A_CACHE_RUNS = ROOT / "experiments/layered_planner_benchmark/unavailable_fixture_08/runs.csv"
 
 # These fields describe the L1/cache work attached to a query.  Every
 # backend-call row receives the same values as its runs.csv row so that call

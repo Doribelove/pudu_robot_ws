@@ -1,6 +1,6 @@
 # TriLayer Global Planner
 
-Source packages for ROS 2 Humble on Ubuntu 22.04. This is a release-preparation branch, **not an available ROS apt release**. Native Ubuntu 22.04 amd64 and arm64 source builds and synthetic tests have passed independent GitHub Actions runs. This does not establish board-specific or real-robot validation.
+Source packages for ROS 2 Humble on Ubuntu 22.04. This branch is under release review. Official ROS apt packages are pending.
 
 TriLayer preserves the original P6 three-layer planning pipeline: semantic/topological L1 guidance, native L2 planning, and L3 optimize–certify with independent continuous trajectory auditing. It does not replace failed P6 plans with a different algorithm or declare failed paths executable.
 
@@ -18,11 +18,15 @@ The entry package pulls its planning dependency closure, not necessarily every o
 
 ## Build and verify
 
-Install stock Humble and the dependencies declared in the package manifests. Four rosdep rules currently need upstream acceptance: `python3-pybind11`, `python3-setuptools-scm`, `rustc-1.85`, `cargo-1.85`. `release/rosdep/` contains proposals; `release/ci/rosdep-ci.yaml` is only a temporary disposable-CI override, not an official rule source.
+Install stock Humble and the dependencies declared in the package manifests. Refresh the official index with `rosdep update --rosdistro humble` and run `rosdep install --from-paths src --ignore-src --rosdistro humble -y`. On Jammy, the official rules cover `python3-pybind11` and `python3-setuptools-scm`. The `cargo-latest` rule currently selects `cargo-1.91` and the matching compiler.
 
-The reproducible build/test procedure is `release/ci/build-and-test.sh`. It builds both solver vendors from source, then the remaining packages, configures real solver-backed tests and runs them sequentially. It expects official Jammy Rust 1.85 and all manifest dependencies already installed. The dependency installer in the same directory deliberately only runs on disposable GitHub Actions runners; do not bypass that guard on a workstation.
+The reproducible build/test procedure is `release/ci/build-and-test.sh`. It builds both solver vendors from source, then the remaining packages, configures real solver-backed tests and runs them sequentially. It expects matching Ubuntu Jammy Rust and Cargo 1.91 packages and all manifest dependencies already installed. The dependency installer in the same directory deliberately only runs on disposable GitHub Actions runners; do not bypass that guard on a workstation.
 
-A fresh isolated local amd64 build and the subsequent persistent-service regression each passed 42 CTests across 12 packages; the latest regression with pre-install fixtures and exact scalar/vector ACK comparisons passes all 47 CTests. These are synthetic source-level and real ROS process/action tests, not official buildfarm acceptance or board/robot-safety certification. Raw machine-local logs are intentionally not part of this public source tree. CI will publish its own run evidence when executed.
+Use the build and test output for the specific revision and architecture under review. The tests use synthetic maps.
+
+## Running a local smoke test
+
+In a disposable Humble environment, source `/opt/ros/humble/setup.bash` and the local install overlay if building from source. Use an unused domain and a new output directory. The [entry package](src/trilayer_global_planner/README.md) includes a direct invocation for a minimal Debian install and an example with `ros2 run`. The optional CLI packages for the examples are `ros-humble-ros2run`, `ros-humble-ros2lifecycle` and `ros-humble-ros2action`.
 
 ## Nav2 bringup
 
@@ -34,14 +38,12 @@ The broker defaults to 300 seconds. Explicit `--lifetime 0` or its installed per
 
 ## Provenance, license and release status
 
+For this revision, use the manifest dependencies and the toolchain checks above. The archived Clarabel provenance describes an earlier Rust 1.85 evaluation. Its proposed rosdep mappings are obsolete. The two Python build keys in the OSQP manifest now resolve through the official Jammy rules. The remaining redistribution review covers all third-party components and notices.
+
 The source baseline is `Doribelove/pudu_robot_ws` main `a98a639a8ac9b7b50c14f8a69c393706db4cc3ae`; frozen algorithm provenance and exact source changes are documented in individual packages. Public synthetic fixtures replace no historical private benchmark dataset. Unsupported research-only loaders remain explicitly guarded.
 
 Original additions use the licenses declared by each package. Preserve all bundled third-party notices, including the SciPy-adapted BSD heap and the mixed OSQP/QDLDL/Clarabel source inventories. Do not interpret a wrapper's Apache-2.0 license as relicensing every dependency.
 
-Remaining release gates include official rosdep resolution, clean package/deb installation, official build-target scheduling/exclusion decisions, a dedicated Bloom release repository, rosdistro review, official jobs and apt synchronization. A source branch or green CI alone does not satisfy those gates.
+Remaining release gates include the RHEL 8 target decision, a Bloom release repository, rosdistro review, official builds and apt synchronization.
 
 Maintainer: Doribelove <doribelove@gmail.com>.
-
-## Native architecture evidence
-
-Independent [amd64 CI](https://github.com/Doribelove/pudu_robot_ws/actions/runs/44068616506) and [arm64 CI](https://github.com/Doribelove/pudu_robot_ws/actions/runs/44069917303) each built all 12 packages and passed 47 CTests from fresh native runners. Exact commits and scope are recorded in `release/ci/ARCHITECTURE_VALIDATION.json`. The consolidated workflow now tests both architectures for future changes; use the latest Actions result for the current revision. ARM64 here does not mean Jetson, Horizon J6M/BPU, or physical-robot validation.

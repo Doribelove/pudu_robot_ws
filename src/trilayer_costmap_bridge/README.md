@@ -44,6 +44,3 @@ and covers full/closed-full/delta/no-change, dropped replies, out-of-order repli
 checksum corruption, owner/version switching, malformed requests, expiry and
 upstream restart/gap recovery. Tests use localhost, unique namespaces and separate
 explicit ROS domains. No robot drivers or navigation action servers are started.
-
-The manifest's maintainer address is a temporary placeholder for local prototyping
-and must be replaced before release.

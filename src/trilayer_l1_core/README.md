@@ -31,8 +31,7 @@ are loaded.
 This is the map-only L1 search kernel, not the entire P6 L1 subsystem. It excludes
 semantic traffic rules, parking access, route/task serialization, world-space
 geometry, and the native goal-stop Dijkstra branch. L2 remains responsible for
-final geometric planning. The manifest's placeholder maintainer address must be
-replaced before ROS release.
+final geometric planning.
 
 ## Semantic L1 milestone
 

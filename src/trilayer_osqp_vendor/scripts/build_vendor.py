@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import shlex
 import shutil
 import subprocess
 import sys
@@ -43,6 +44,12 @@ def main():
     packages={name:version(name) for name in ['numpy','scipy','setuptools','setuptools_scm','wheel','pybind11']}
     manifest=json.loads((root/'SOURCES_AND_LICENSES.json').read_text());sources=manifest['sources']
     env={**os.environ,'PYTHONNOUSERSITE':'1','PIP_NO_INDEX':'1','PIP_DISABLE_PIP_VERSION_CHECK':'1'}
+    # Avoid interposing on libosqp and libqdldl in a process with other ROS plugins.
+    # Keep the CPython loader entry points visible and localize the embedded solvers.
+    exports = work / 'python-exports.map'
+    exports.write_text('{ global: PyInit__osqp; PyInit_qdldl; local: *; };\n')
+    flag = '-Wl,--version-script=' + str(exports)
+    env['LDFLAGS'] = (env.get('LDFLAGS', '') + ' ' + shlex.quote(flag)).strip()
     built=[]
     for name in ['qdldl','osqp']:
         info=sources[name];archive=root/'sources'/info['filename']
@@ -73,7 +80,17 @@ def main():
         built.append({'name':name,'version':info['version'],'wheel_sha256':hashlib.sha256(wheel.read_bytes()).hexdigest()})
     native=sorted(str(p.relative_to(stage)) for p in stage.rglob('*.so'))
     if len(native)!=2:raise RuntimeError('expected exactly two solver native extensions: '+repr(native))
-    record={'schema':'trilayer-osqp-vendor-source-build-v1','architecture':platform.machine(),
+    dynamic_exports = {}
+    for module in native:
+        expected = 'PyInit_' + Path(module).name.split('.')[0]
+        symbols = subprocess.check_output(
+            ['nm', '--dynamic', '--defined-only', '--extern-only', '--format=posix',
+             str(stage / module)], text=True, env={**env, 'LC_ALL': 'C'})
+        names = sorted(row.split()[0] for row in symbols.splitlines() if row.strip())
+        if names != [expected]:
+            raise RuntimeError('unexpected exported symbols for ' + module + ': ' + repr(names))
+        dynamic_exports[module] = names
+    record={'dynamic_exports':dynamic_exports,'schema':'trilayer-osqp-vendor-source-build-v1','architecture':platform.machine(),
             'python':platform.python_version(),'build_packages':packages,'sources':sources,
             'built':built,'native_modules':native,'network_used_during_compile':False,
             'build_method':'original setup.py bdist_wheel; distribution-targeted NumPy ABI; fixed SCM version'}

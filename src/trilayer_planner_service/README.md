@@ -6,7 +6,7 @@ complete, explicitly bound costmap snapshot for each plan.
 
 ```
 ros2 run trilayer_planner_service serve --output /tmp/trilayer-worker-unique \
-  --domain-id 186 --solver-root /absolute/installed/solver/path
+  --domain-id 186
 ```
 
 Reserve a **different**, unused child DDS domain from the caller's planner_server.

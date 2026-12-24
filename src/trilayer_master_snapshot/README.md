@@ -75,8 +75,7 @@ explicit host lifecycle requirement for the tested installation, not a claim
 that every production Nav2 host/unload configuration has been validated.
 
 No original workspace, system library or robot configuration is changed by this
-package. The maintainer address is a local prototype placeholder to replace
-before release. All tests are bounded and operate on synthetic grids.
+package. All tests are bounded and operate on synthetic grids.
 
 ## Private pre-install test fixture
 

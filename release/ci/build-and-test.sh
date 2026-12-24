@@ -10,7 +10,7 @@ mkdir -p "$work/evidence"
 # of checkout length. mktemp creates this job-owned directory with mode 0700.
 short_tmp="$(mktemp -d /tmp/tri-ci-XXXXXXXX)"
 printf '%s\n' "$short_tmp" > "$work/evidence/tmpdir.txt"
-# This isolated CI workspace never consults old /home/robot workspaces, wheels or maps.
+# This isolated CI workspace does not use prior workspaces, wheels or maps.
 export PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1
 export TMPDIR="$short_tmp" ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=178
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 CMAKE_BUILD_PARALLEL_LEVEL=2 MAKEFLAGS=-j2
@@ -34,8 +34,8 @@ df -h "$work"
 uname -a
 dpkg --print-architecture
 /usr/bin/python3 --version
-/usr/bin/rustc-1.85 --version
-/usr/bin/cargo-1.85 --version
+/usr/bin/rustc-1.91 --version
+/usr/bin/cargo-1.91 --version
 # Stage 1 compiles all solver extensions from checked-in hash-verified source archives.
 # Both vendor build scripts enforce offline dependency resolution. No binary pip install.
 colcon --log-base "$work/log" build --base-paths "$root/src" \
@@ -43,8 +43,8 @@ colcon --log-base "$work/log" build --base-paths "$root/src" \
   --executor sequential --packages-select trilayer_osqp_vendor trilayer_clarabel_vendor \
   --event-handlers console_direct+ --cmake-args -DBUILD_TESTING=ON \
   -DPython3_EXECUTABLE=/usr/bin/python3 \
-  -DTRILAYER_CLARABEL_CARGO=/usr/bin/cargo-1.85 \
-  -DTRILAYER_CLARABEL_RUSTC=/usr/bin/rustc-1.85 -DTRILAYER_CLARABEL_JOBS=2
+  -DTRILAYER_CLARABEL_CARGO=/usr/bin/cargo-1.91 \
+  -DTRILAYER_CLARABEL_RUSTC=/usr/bin/rustc-1.91 -DTRILAYER_CLARABEL_JOBS=2
 set +u
 source "$work/install/local_setup.bash"
 set -u

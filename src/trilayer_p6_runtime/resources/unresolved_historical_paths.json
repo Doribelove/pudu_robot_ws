@@ -1,12 +1,12 @@
 {
-  "status": "remaining benchmark default path cleanup; not proven unreachable on all service paths",
+  "status": "Three legacy absolute defaults replaced by package-relative sentinels for unsupported research entry points",
   "files": [
     {
       "file": "base/runtime/arena_evaluation/two_layer_v1_formal_benchmark.py",
       "references": [
         {
           "line": 37,
-          "text": "ROOT = Path(\"/home/robot/pudu_robot_ws\")"
+          "text": "ROOT = Path(__file__).resolve().parent / \".research-disabled\""
         }
       ]
     },
@@ -15,7 +15,7 @@
       "references": [
         {
           "line": 34,
-          "text": "ROOT = Path(\"/home/robot/pudu_robot_ws\")"
+          "text": "ROOT = Path(__file__).resolve().parent / \".research-disabled\""
         }
       ]
     },
@@ -24,7 +24,7 @@
       "references": [
         {
           "line": 38,
-          "text": "ROOT = Path(\"/home/robot/pudu_robot_ws\")"
+          "text": "ROOT = Path(__file__).resolve().parent / \".research-disabled\""
         }
       ]
     }

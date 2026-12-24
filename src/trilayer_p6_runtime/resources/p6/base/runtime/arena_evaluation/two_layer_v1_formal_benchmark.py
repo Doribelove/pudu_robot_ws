@@ -34,17 +34,17 @@ from . import unified_four_backends_smoke as legacy
 from .planner_benchmark.map_utils import sha256_file
 
 
-ROOT = Path("/home/robot/pudu_robot_ws")
-MAP_ID = "mentor_map_20260825_005"
+ROOT = Path(__file__).resolve().parent / ".research-disabled"
+MAP_ID = "unavailable_fixture_01"
 ARCHITECTURE_ID = "2A-V1"
 IMPLEMENTATION_REVISION = "r0"
 PARENT_ARCHITECTURE = "2A-V0"
 PROTOCOL_VERSION = "PLN-02-EXP-V1"
 EXPERIMENT_KIND = "static_formal"
 QUERY_SET_ID = "arena_a2b_benchmark_20"
-DEFAULT_OUTPUT = ROOT / "experiments/layered_planner_benchmark/2a_v1_mentor_map_20260825_005_20_r0_v1"
-DEFAULT_CACHE_ROOT = ROOT / "experiments/layered_planner_benchmark/2a_v1_mentor_map_20260825_005_20_r0_v1_cache"
-V0_REFERENCE = ROOT / "experiments/layered_planner_benchmark/l1_l3_corridor_hybrid_mentor_map_20_validity_v3"
+DEFAULT_OUTPUT = ROOT / "experiments/layered_planner_benchmark/unavailable_fixture_02"
+DEFAULT_CACHE_ROOT = ROOT / "experiments/layered_planner_benchmark/unavailable_fixture_03"
+V0_REFERENCE = ROOT / "experiments/layered_planner_benchmark/unavailable_fixture_04"
 WARMUPS = 3
 REPETITIONS = 5
 SEED = 0
@@ -506,7 +506,7 @@ def _report(output: Path, rows: Sequence[Mapping[str, Any]], metadata: Mapping[s
     report = [
         f"# {ARCHITECTURE_ID}-{IMPLEMENTATION_REVISION} formal experiment",
         "",
-        "Independent static 20-query experiment on `mentor_map_20260825_005`; this is not a multi-map conclusion.",
+        "Independent static 20-query experiment on `unavailable_fixture_01`; this is not a multi-map conclusion.",
         "",
         f"- Architecture: `{ARCHITECTURE_ID}`; parent=`{PARENT_ARCHITECTURE}`; revision=`{IMPLEMENTATION_REVISION}`; protocol=`{PROTOCOL_VERSION}`.",
         f"- Layers: L1 skeleton topology + Graph A*; L2 disabled; L3' full-corridor Smac Hybrid DUBIN.",

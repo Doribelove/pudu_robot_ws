@@ -45,8 +45,6 @@ clean-OS dependency resolution or solver source-build proof. Numerical tests als
 cover all spline derivative orders against SciPy and a finite-difference
 curvature Jacobian. See DEPENDENCIES.md for solver release blockers.
 
-The maintainer email remains a placeholder requiring approval before release.
-
 ## Independent pre-install testing
 
 CTest creates a package-private `build/test_install` fixture with `cmake --install

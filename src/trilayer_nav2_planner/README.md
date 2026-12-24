@@ -45,7 +45,9 @@ not semantic-scene input. These limitations are not hidden by the plugin name.
 
 ## Minimal bringup (no robot controller)
 
-Source the Humble and TriLayer install setup. In one terminal start the broker
+In each shell, source `/opt/ros/humble/setup.bash` and the TriLayer install overlay if applicable. The shell commands use `ros-humble-ros2run` and `ros-humble-ros2lifecycle`. Install `ros-humble-ros2action` for manual action requests. They are optional CLI tools.
+
+In one terminal start the broker
 with a **new**, private output directory and a DDS domain distinct from the host:
 
 ```
@@ -64,9 +66,10 @@ domain (185 in the isolated tests):
 ROS_DOMAIN_ID=185 ROS_LOCALHOST_ONLY=1 ros2 run nav2_planner planner_server --ros-args --params-file /absolute/path/to/copied.yaml
 ```
 
-In another terminal with the same host ROS environment, configure then activate:
+In another terminal on the isolated host domain, wait for the lifecycle services and verify the state after each step. Configure then activate.
 
 ```
+export ROS_DOMAIN_ID=185 ROS_LOCALHOST_ONLY=1
 ros2 lifecycle set /planner_server configure
 ros2 lifecycle set /planner_server activate
 ```

@@ -293,7 +293,7 @@
       "after": "self.GetCostmap, os.environ[\"TRILAYER_MASTER_SERVICE\"],",
       "additional_bindings": [
         {
-          "before": "ROOT = Path(\"/home/robot/pudu_robot_ws\")",
+          "before": "[redacted absolute directory]",
           "after": "ROOT = Path(os.environ[\"TRILAYER_RUNTIME_ROOT\"])"
         },
         {
@@ -344,6 +344,30 @@
         }
       ],
       "patched_sha256": "30df231577df48d5fc286ad86e121e1d0f6e12f677513bb29ee6a1ff701c152b"
+    },
+    "base/runtime/arena_evaluation/two_layer_v1_formal_benchmark.py": {
+      "purpose": "Replace local path and historical fixture identifiers in unsupported research defaults",
+      "original_sha256": "f88b76d03f7fe0762b4bab7e6988dac38e3266caf461236e2f16df6a9876526c",
+      "patched_sha256": "2e456b89125e371d66e6249cbc22cd33236b7a90cb1c137659f0d61253f00d78",
+      "before": "[redacted absolute directory]",
+      "after": "ROOT = Path(__file__).resolve().parent / \".research-disabled\"",
+      "additional_change": "Local fixture identifiers replaced by unavailable_fixture_NN in string constants"
+    },
+    "base/runtime/arena_evaluation/l1_l3_corridor_hybrid_validity.py": {
+      "purpose": "Replace local path and historical fixture identifiers in unsupported research defaults",
+      "original_sha256": "a94ab7f4af18f01c267848379fa45d1af718ff3cbda6068f9d4eed48b9d69dd0",
+      "patched_sha256": "a4440f943c16ba4f20d6dbdd8e51b154158be20a9736994cb521bbde27dc697f",
+      "before": "[redacted absolute directory]",
+      "after": "ROOT = Path(__file__).resolve().parent / \".research-disabled\"",
+      "additional_change": "Local fixture identifiers replaced by unavailable_fixture_NN in string constants"
+    },
+    "base/runtime/arena_evaluation/layered_architecture_paired_benchmark.py": {
+      "purpose": "Replace local path and historical fixture identifiers in unsupported research defaults",
+      "original_sha256": "bc93c963ec74ae83f2f8d4d30005614534d43dbda248ada1ca60a32c7052b1f5",
+      "patched_sha256": "f093193fe712ccc2a4faefdc2f87195087202f2106a4b11615b855c802d66b98",
+      "before": "[redacted absolute directory]",
+      "after": "ROOT = Path(__file__).resolve().parent / \".research-disabled\"",
+      "additional_change": "Local fixture identifiers replaced by unavailable_fixture_NN in string constants"
     }
   },
   "native_extensions": {
