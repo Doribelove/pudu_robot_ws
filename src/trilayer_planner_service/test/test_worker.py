@@ -33,6 +33,13 @@ try:
  for i in range(2):
   r=call(out,plan(str(i)));outputs.append(r);assert r['ok'] and r['audit_valid'],r
  assert outputs[0]['native_pid']==outputs[1]['native_pid'] and outputs[1]['session_reused']
+ # A rejected goal on a different snapshot must not replace a healthy owner.
+ for changed in (False,True):
+  bad=plan('outside',changed);bad['goal']=[12.,4.,0.]
+  r=call(out,bad)
+  assert r['id']=='outside' and not r['ok'] and r['path']==[] and 'OUTSIDE_MAP' in r['failure_code'],r
+ r=call(out,plan('after-outside'))
+ assert r['ok'] and r['audit_valid'] and r['session_reused'] and r['native_pid']==outputs[0]['native_pid'],r
  r=call(out,{'v':1,'id':'bad','op':'plan','unexpected':True});assert not r['ok'] and not r['path']
  r=call(out,plan('changed',True));outputs.append(r);assert r['ok'] and r['session_generation']==2 and not r['session_reused'],r
  assert r['native_pid']!=outputs[0]['native_pid']

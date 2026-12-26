@@ -15,7 +15,9 @@ def strict_json(data):
     try:return json.loads(data,object_pairs_hook=pairs,parse_constant=bad)
     except (ValueError,UnicodeError) as exc:raise ProtocolError(str(exc)) from exc
 
-def number(x):return type(x) in (int,float) and math.isfinite(x)
+def number(x):
+    try:return type(x) in (int,float) and math.isfinite(x)
+    except OverflowError:return False
 def safe_id(x):return isinstance(x,str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,63}',x) is not None and '..' not in x
 def pose(x):return isinstance(x,list) and len(x)==3 and all(number(v) for v in x)
 def context(x):
@@ -25,6 +27,13 @@ def context(x):
     if not isinstance(x['hard_mask_sha256'],str) or not re.fullmatch('[a-f0-9]{64}',x['hard_mask_sha256']):raise ProtocolError('INVALID_CONTEXT_HASH')
     if not isinstance(x['costmap_sha256'],str) or not re.fullmatch('[a-f0-9]{64}',x['costmap_sha256']):raise ProtocolError('INVALID_COSTMAP_HASH')
     return x
+
+def require_in_map(point,ctx):
+    # Mirror P6Session._pose before a request can replace or stop the native owner.
+    ox,oy=ctx['origin']
+    if not (ox<=point[0]<ox+ctx['width']*ctx['resolution'] and
+            oy<=point[1]<oy+ctx['height']*ctx['resolution']):
+        raise ProtocolError('OUTSIDE_MAP')
 
 def validate(req):
     if not isinstance(req,dict):raise ProtocolError('OBJECT_REQUIRED')
@@ -36,19 +45,24 @@ def validate(req):
     if set(req)-fields[op]:raise ProtocolError('UNKNOWN_FIELD')
     if op=='plan':
         if not pose(req.get('start')) or not pose(req.get('goal')):raise ProtocolError('INVALID_POSE')
-        context(req.get('context'))
+        ctx=context(req.get('context'))
+        require_in_map(req['start'],ctx)
+        require_in_map(req['goal'],ctx)
         if not isinstance(req.get('snapshot'),str):raise ProtocolError('SNAPSHOT_REQUIRED')
     if op=='update':
-        context(req.get('context'))
+        ctx=context(req.get('context'))
         if type(req.get('sequence')) is not int:raise ProtocolError('INVALID_SEQUENCE')
         if 'observed_free' in req and type(req['observed_free']) is not bool:raise ProtocolError('INVALID_OBSERVED_FREE')
-        if 'current_pose' in req and req['current_pose'] is not None and not pose(req['current_pose']):raise ProtocolError('INVALID_CURRENT_POSE')
+        if req.get('current_pose') is not None:
+            if not pose(req['current_pose']):raise ProtocolError('INVALID_CURRENT_POSE')
+            require_in_map(req['current_pose'],ctx)
         clear=req.get('clear',[]);upsert=req.get('upsert',{})
         if not isinstance(clear,list) or len(clear)>64 or not all(safe_id(k) for k in clear) or len(set(clear))!=len(clear):raise ProtocolError('INVALID_CLEAR')
         if not isinstance(upsert,dict) or len(upsert)>64:raise ProtocolError('INVALID_UPSERT')
         for key,points in upsert.items():
             if not safe_id(key) or key in clear or not isinstance(points,list) or not 3<=len(points)<=128:raise ProtocolError('INVALID_POLYGON')
             if not all(isinstance(p,list) and len(p)==2 and all(number(v) for v in p) for p in points):raise ProtocolError('INVALID_POLYGON')
+            for point in points:require_in_map(point,ctx)
     return req
 
 def read_line(sock,limit=MAX_REQUEST):
