@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import json,os,socket,sys,time,signal
 from pathlib import Path
-from .protocol import validate,read_line,encode
+from .protocol import validate,read_line,encode,safe_id
 from .backend import Backend
 from .resources import DiskSpaceLow,dispatch_checked
 
@@ -20,17 +20,19 @@ def main():
         while True:
             try:conn,_=listener.accept()
             except socket.timeout:continue
-            close=False;req={}
+            close=False;request_id=None
             with conn:
                 conn.settimeout(5)
                 try:
-                    req=validate(read_line(conn))
+                    req=read_line(conn)
+                    if isinstance(req,dict) and safe_id(req.get('id')):request_id=req['id']
+                    validate(req)
                     timer(time.monotonic()+config['request_timeout'])
                     value=dispatch_checked(backend,req,root,config.get('min_free_mib',512))
                     response={'v':1,'id':req['id'],**value}
                     close=req['op']=='close'
                 except Exception as exc:
-                    response={'v':1,'id':req.get('id') if isinstance(req,dict) else None,'ok':False,'path':[],'failure_code':'DISK_SPACE_LOW' if isinstance(exc,DiskSpaceLow) else type(exc).__name__+': '+str(exc)}
+                    response={'v':1,'id':request_id,'ok':False,'path':[],'failure_code':'DISK_SPACE_LOW' if isinstance(exc,DiskSpaceLow) else type(exc).__name__+': '+str(exc)}
                     # Errors never return stale paths; unexpected runtime error closes the owner.
                     from .protocol import ProtocolError
                     if not isinstance(exc,(ProtocolError,socket.timeout)):
@@ -42,7 +44,7 @@ def main():
                     try:timer(None)
                     except OSError as exc:
                         close=True;fatal='DEADLINE_RECORD_WRITE_FAILED: '+str(exc)
-                        response={'v':1,'id':req.get('id') if isinstance(req,dict) else None,'ok':False,'path':[],'failure_code':'AUDIT_STORAGE_WRITE_FAILED'}
+                        response={'v':1,'id':request_id,'ok':False,'path':[],'failure_code':'AUDIT_STORAGE_WRITE_FAILED'}
                 try:conn.sendall(encode(response))
                 except (BrokenPipeError,ConnectionResetError,socket.timeout):pass
             if close:break

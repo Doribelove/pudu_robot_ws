@@ -20,9 +20,23 @@ class ProtocolTests(unittest.TestCase):
   c={'frame_id':'map','width':240,'height':240,'resolution':.05,'origin':[0,0],'hard_mask_sha256':'0'*64,'costmap_sha256':'1'*64}
   r={'v':1,'id':'a','op':'plan','context':c,'snapshot':'AA==','start':[2,4,0],'goal':[5,4,0]}
   validate(r)
-  for v in [float('nan'),True,'2']:
+  for v in [float('nan'),True,'2',10**400]:
    r['start']=[v,4,0]
    with self.assertRaises(ProtocolError):validate(r)
+ def test_map_bounds_follow_p6_for_offset_rectangular_maps(self):
+  c={'frame_id':'map','width':80,'height':40,'resolution':.05,'origin':[-3,2],
+     'hard_mask_sha256':'0'*64,'costmap_sha256':'1'*64}
+  plan={'v':1,'id':'p','op':'plan','context':c,'snapshot':'AA==',
+        'start':[-3,2,0],'goal':[.999,3.999,0]}
+  self.assertIs(validate(plan),plan)
+  update={'v':1,'id':'u','op':'update','context':c,'sequence':1,
+          'current_pose':[-3,2,0],'upsert':{'box':[[-3,2],[0,2],[0,3]]}}
+  self.assertIs(validate(update),update)
+  for xy in ([-3.001,3],[1,3],[0,1.999],[0,4]):
+   for bad in (dict(plan,start=xy+[0]),dict(plan,goal=xy+[0]),
+               dict(update,current_pose=xy+[0]),dict(update,upsert={'box':[[-3,2],[0,2],xy]})):
+    with self.subTest(xy=xy,op=bad['op']),self.assertRaisesRegex(ProtocolError,'OUTSIDE_MAP'):
+     validate(bad)
  def test_update_api_bounds_and_numeric_identity(self):
   c={'frame_id':'map','width':240,'height':240,'resolution':.05,'origin':[0,0],'hard_mask_sha256':'0'*64,'costmap_sha256':'1'*64}
   r={'v':1,'id':'u','op':'update','context':c,'sequence':-9,'upsert':{'box':[[1,1],[2.0,1],[2,2]]}}

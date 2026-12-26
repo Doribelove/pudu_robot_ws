@@ -65,6 +65,11 @@ order, and `context` containing exactly:
 - costmap_sha256: SHA256 of full cost bytes
 - hard_mask_sha256: SHA256 of bytes 0/1 produced by cost >= 253 (unknown included)
 
+Start, goal, current pose and obstacle vertices must lie inside the supplied map.
+The origin is included and the upper X and Y edges are excluded. An out-of-map
+request returns `OUTSIDE_MAP` in the failure code and an empty path. The worker
+keeps the current session, even if the rejected request supplied a new snapshot.
+
 The worker validates both hashes then conservatively projects hard cells into a
 trinary PGM, flips row order, and starts original P6 on that map. Soft host costs
 are **not** reproduced; only hard occupancy is preserved. The plugin must reject
