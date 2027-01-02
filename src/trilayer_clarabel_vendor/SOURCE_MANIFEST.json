@@ -13,7 +13,7 @@
   ],
   "source_crates": 144,
   "resolution_stubs": 189,
-  "release_status": "BLOCKED: distribution/legal review, new rustc-1.85/cargo-1.85 rosdep mappings, actual ROS buildfarm validation",
+  "release_status": "SOURCE-ONLY: official binary release pending owner review, target-platform decision and ROS buildfarm validation",
   "root_source": "https://pypi.org/project/clarabel/0.11.1/",
   "filter_method": "Original active sources, generated fail-closed inactive resolution-only stubs; see provenance/FILTER_MANIFEST.json",
   "jammy_toolchain_test": "Official Jammy universe 1.85.1 debs SHA-verified and extracted without installation; clean isolated ament build and 4-case parity passed on amd64",
@@ -28,5 +28,7 @@
     "amd64_run_url": "https://github.com/Doribelove/pudu_robot_ws/actions/runs/44068616506",
     "amd64_commit": "6efcf157ff618d01028f0725377bd51d49fafbb2",
     "hardware_scope": "Native CI hosts only; not Jetson/Orin, J6M/BPU or robot hardware"
-  }
+  },
+  "historical_release_status": "BLOCKED: distribution/legal review, new rustc-1.85/cargo-1.85 rosdep mappings, actual ROS buildfarm validation",
+  "toolchain_rosdep_status": "Historical rustc-1.85/cargo-1.85 proposals superseded on Jammy by official cargo-latest (cargo-1.91)."
 }

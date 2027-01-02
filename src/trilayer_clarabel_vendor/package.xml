@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
  <name>trilayer_clarabel_vendor</name><version>0.1.0</version>
- <description>Experimental offline Clarabel Python/Linux source vendor. NOT release-ready: toolchain and third-party notices require review.</description>
+ <description>Offline source-built Clarabel 0.11.1 Python extension for TriLayer on Linux.</description>
  <maintainer email="doribelove@gmail.com">Doribelove</maintainer>
  <!-- Glue/root Apache; third-party terms must be audited individually. -->
  <license>Apache-2.0</license><license>MIT</license><license>BSD-2-Clause</license><license>BSD-3-Clause</license><license>Unicode-3.0</license><license>Zlib</license><license>BSL-1.0</license><license>Unlicense</license><license>Apache-2.0 WITH LLVM-exception</license>

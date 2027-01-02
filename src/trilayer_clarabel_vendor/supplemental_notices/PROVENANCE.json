@@ -113,5 +113,19 @@
     "source_sha256": "379d38b654196d340cae0297cc21b73b9a49c295a45e6a0fac8c3d9652a32fe6",
     "method": "Assembled notice, not an upstream LICENSE file: exact copyright statements from upstream README License section, MIT grant text from standard MIT license; Cargo.toml declares MIT. Original README preserved in vendor.",
     "sha256": "615806321d59b9ab0767017cf998c737586a39f74c497934d127e02c5dc1233b"
+  },
+  {
+    "crate": "ident_case-1.0.1",
+    "repository": "https://github.com/TedDriggs/ident_case",
+    "commit": "bf0d863e3006b40a0d923a81d7b2dd2db1136c2c",
+    "url": "https://github.com/TedDriggs/ident_case/blob/bf0d863e3006b40a0d923a81d7b2dd2db1136c2c/src/lib.rs",
+    "license_url": "https://github.com/TedDriggs/ident_case/blob/bf0d863e3006b40a0d923a81d7b2dd2db1136c2c/LICENSE",
+    "crate_url": "https://static.crates.io/crates/ident_case/ident_case-1.0.1.crate",
+    "crate_sha256": "b9e0384b61958566e926dc50660321d12159025e767c18e043daf26b70104c39",
+    "source_sha256": "514f0c716fba1e8fbeefc118848655ceafa22fd24787ca28c0e7c2143d5c7175",
+    "license_sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+    "method": "Supplemental MIT-option notice: exact copyright from src/lib.rs followed by the unchanged upstream LICENSE. Original license and dual-license source header retained; this is not an upstream file.",
+    "file": "ident_case-1.0.1.MIT-NOTICE.txt",
+    "sha256": "4ea5c100abe7c50ad22f4875653fce72a1d7c2511616d4fa2c09bd91b9eecbdb"
   }
 ]

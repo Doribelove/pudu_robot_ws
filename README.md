@@ -1,6 +1,6 @@
 # TriLayer Global Planner
 
-Source packages for ROS 2 Humble on Ubuntu 22.04. This branch is under release review. Official ROS apt packages are pending.
+ROS 2 Humble source packages for Ubuntu 22.04. This branch is intended for source indexing; official binary packages have not been released.
 
 TriLayer preserves the original P6 three-layer planning pipeline: semantic/topological L1 guidance, native L2 planning, and L3 optimize–certify with independent continuous trajectory auditing. It does not replace failed P6 plans with a different algorithm or declare failed paths executable.
 
@@ -38,7 +38,7 @@ The broker defaults to 300 seconds. Explicit `--lifetime 0` or its installed per
 
 ## Provenance, license and release status
 
-For this revision, use the manifest dependencies and the toolchain checks above. The archived Clarabel provenance describes an earlier Rust 1.85 evaluation. Its proposed rosdep mappings are obsolete. The two Python build keys in the OSQP manifest now resolve through the official Jammy rules. The remaining redistribution review covers all third-party components and notices.
+For this revision, use the manifest dependencies and the toolchain checks above. The archived Clarabel provenance describes an earlier Rust 1.85 evaluation. Its proposed rosdep mappings are obsolete. The two Python build keys in the OSQP manifest now resolve through the official Jammy rules. Bundled third-party license and attribution files are retained with the source and installed packages. The Clarabel vendor README describes the supplemental notices. Source indexing does not imply official binary-release approval.
 
 The source baseline is `Doribelove/pudu_robot_ws` main `a98a639a8ac9b7b50c14f8a69c393706db4cc3ae`; frozen algorithm provenance and exact source changes are documented in individual packages. Public synthetic fixtures replace no historical private benchmark dataset. Unsupported research-only loaders remain explicitly guarded.
 

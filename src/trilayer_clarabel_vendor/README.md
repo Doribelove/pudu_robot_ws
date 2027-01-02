@@ -20,13 +20,13 @@ Python development headers, NumPy, SciPy, CFFI, a C/C++ linker toolchain and ROS
 
 ## Source and license provenance
 
-The retained historical `SOURCE_MANIFEST.json` describes an earlier 1.85 evaluation. Its proposed compiler rules have been superseded by `cargo-latest` on Jammy. The archive, license records and Cargo lockfile remain unchanged.
+`SOURCE_MANIFEST.json` retains evidence from the earlier Rust 1.85 evaluation and identifies it as historical. The official `cargo-latest` rule on Jammy supersedes the proposed compiler mappings. The source archive, original license files and Cargo lockfile remain unchanged.
 
 `SOURCE_MANIFEST.json` gives archive and lock hashes. `provenance/` records platform closures, the filtering method, source identity, license inventory, and preceding standalone test results. Those preceding results are not substituted for this package's own build/test results. `BUILD_PROVENANCE.json` is generated on build and installed.
 
-Retained third-party license files are in `third_party_notices/`. Thirteen missing independent license files were recovered separately by the coordinating agent and are in `supplemental_notices/` with exact commit provenance. The npyz notice is transparently assembled from upstream README copyright declarations and standard MIT grant, not claimed to be an upstream LICENSE file. Supplemental notices do not modify the archived vendor. Inventory records describe the original payload and therefore still indicate the original missing-file findings.
+Retained third-party license files are in `third_party_notices/`. Thirteen missing independent license files were recovered separately by the coordinating agent and are in `supplemental_notices/` with exact commit provenance. The npyz notice is transparently assembled from upstream README copyright declarations and standard MIT grant, not claimed to be an upstream LICENSE file. The ident_case 1.0.1 supplemental MIT-option notice pairs the original MIT grant with the copyright from its pinned source header; the original dual-license declaration and LICENSE are preserved. Supplemental notices do not modify the archived vendor. Inventory records describe the original payload and therefore still indicate the original missing-file findings.
 
-Apache-2.0 applies to glue/root; third-party expressions differ and include alternatives and LLVM/Unicode terms. Package license tags enumerate declared terms, not a statement that all alternatives are simultaneously required. There has been no comprehensive legal approval. Root/third-party notices and provenance must accompany redistribution; system libraries/toolchain require separate consideration.
+Apache-2.0 applies to glue/root; third-party expressions differ and include alternatives and LLVM/Unicode terms. Package license tags enumerate declared terms, not a statement that all alternatives are simultaneously required. Root/third-party notices and provenance must accompany redistribution. Owner review of applicable terms, system libraries and toolchain obligations, and official binary buildfarm validation remain separate from source indexing.
 
 ## Build-tree versus installed tests
 
